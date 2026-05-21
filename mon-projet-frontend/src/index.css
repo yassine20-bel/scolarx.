@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body, #root {
+    /* En v4, on évite le @apply sur les sélecteurs globaux dans le même fichier 
+       si les utilitaires ne sont pas encore chargés. 
+       Utilise du CSS standard ici pour plus de sécurité. */
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: theme('--color-slate-50');
+    color: theme('--color-slate-900');
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-teal-600 text-white px-6 py-3 rounded-xl font-bold flex items-center justify-center gap-2 transition-all hover:bg-teal-700 active:scale-95 shadow-lg shadow-teal-600/20;
+  }
+
+  .card-stat {
+    @apply bg-white p-6 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow;
+  }
+}
